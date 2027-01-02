@@ -416,12 +416,12 @@
   };
 
   // ----------------------------------------------------------------- helpers de módulos / imágenes / backup
-  var CONTENT_BASE = 'https://raw.githubusercontent.com/dreamhell33/egida-contenido/main/';
+  var CONTENT_BASE = 'https://raw.githubusercontent.com/draegis-sec/egida-contenido/main/';
   var UPDATE_URL = CONTENT_BASE + 'version.json';   // canal de contenido LIBRE (PIAR/MEN, .zip)
   var CATALOG_URL = CONTENT_BASE + 'index.json';    // catálogo de paquetes PAGADOS (.egz cifrados)
   // Contador de alcance (como Amire): cada "descarga" del asset `ping` de GitHub ≈ una instalación iOS.
   // El Técnico (Android) lo lee por la Releases API; iOS solo lo INCREMENTA una vez por equipo.
-  var COUNTER_PING = 'https://github.com/dreamhell33/egida-contenido/releases/download/ios-counter/ping';
+  var COUNTER_PING = 'https://github.com/draegis-sec/egida-contenido/releases/download/ios-counter/ping';
   var _img = {}, _notas = [], _notasUrls = {}, _inbox = [], _inboxUrls = {}, _libTree = '[]', _bibUrls = {}, _modTexts = [];
 
   // Reconstruye _modTexts + caché de módulos importados desde IDB (evita duplicados tras reimportar).

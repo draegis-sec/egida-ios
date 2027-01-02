@@ -9,10 +9,11 @@ window.financeBackup = function(k,ok){ if(window._bkcb) window._bkcb(k,ok); };
 window.financeBt = function(){}; window.financeCode = function(){};
 window.financeBack = function(){ return goBack(); };
 window.egidaEv = function(ok){ if(!ok) alert('No se pudo guardar la foto.'); render(); };
+window.egidaScan = function(n){ if(n>0) alert('Listo: '+n+' página'+(n===1?'':'s')+' escaneada'+(n===1?'':'s')+' en blanco y negro, guardada'+(n===1?'':'s')+' en esta carpeta.'); else if(n<0) alert('El escáner no está disponible en este teléfono. Necesita Google Play Services y conexión la primera vez para instalarse.'); render(); };
 window.egidaPdf = function(ok){ if(!ok) alert('No se encontró un lector de PDF. Instala uno (por ejemplo, el visor de Google) e inténtalo de nuevo.'); };
 
 /* ---------- Estado ---------- */
-var DEF = { tema:'noche', contenido:{}, reuniones:[], proyectos:[], onboarded:false, horario:[], planeadores:[], acudientes:[], comunicaciones:[], plantillas:null, calendario:[], grupos:[], notas:{}, asist:{}, clientes:[], pendientes:[], observador:[], perfilNombre:'', colegio:'', perfilTipo:'', pres:{on:false,nivel:'',grados:[],materias:[]}, fondo:'', vista:'cuadricula' };
+var DEF = { tema:'noche', contenido:{}, reuniones:[], proyectos:[], onboarded:false, horario:[], planeadores:[], acudientes:[], comunicaciones:[], plantillas:null, calendario:[], grupos:[], notas:{}, asist:{}, clientes:[], pendientes:[], observador:[], acomp:[], piarSeg:[], perfilNombre:'', colegio:'', perfilTipo:'', pres:{on:false,nivel:'',grados:[],materias:[]}, fondo:'', vista:'cuadricula' };
 var PLANTILLAS_DEF = [
  {t:'Citación', m:'Buen día, {acudiente}. Le escribe el/la docente de {estudiante}. Necesito citarlo(a) el {fecha} a las {hora} en el colegio para hablar sobre {estudiante}. Muchas gracias.'},
  {t:'Informe', m:'Buen día, {acudiente}. Le cuento cómo va {estudiante}: {motivo}. Quedo atento(a) a lo que necesite.'},
@@ -102,16 +103,17 @@ var FUNC_REG={
   evidencias:['📸','Evidencias'], notas:['📊','Mis planillas'], carpeta:['📁','Mi carpeta'],
   calendario:['🗓️','Calendario'], efem:['📅','Efemérides'], reuniones:['👥','Reuniones'],
   acudientes:['👨‍👩‍👧','Acudientes'], observador:['📝','Observador'], docs:['📁','Documentos'],
-  proyectos:['📂','Proyectos'], biblioteca:['📚','Biblioteca MEN'], modulos:['📦','Módulos'],
-  piar:['🧩','PIAR'], guiaProf:['📘','Guía profesor'], didacticas:['📒','Didácticas'],
+  proyectos:['📂','Proyectos'], biblioteca:['📚','Biblioteca MEN'], fuentes:['🌐','Fuentes MEN'], modulos:['📦','Módulos'],
+  piar:['🧩','PIAR'], guiaProf:['📘','Guía profesor'], didacticas:['📒','Didácticas'], evaluacion:['📏','Evaluación y rúbricas'],
   actividades:['🎲','Lúdicas'], licencia:['🔑','Licencia'], tour:['🎓','Guía de la app'],
   clases:['📋','Mis clases'], stats:['📊','Estadística'], demo:['🎬','Modo demo'],
-  admin:['🔑','Administración'], pres:['🎥','Presentación']
+  admin:['🔑','Administración'], pres:['🎥','Presentación'],
+  acomp:['🧑‍🏫','Acompañamiento'], piarSeg:['🧾','Seguim. PIAR']
 };
-var FUNCS_CLIENTE=['horario','planeadores','notas','pend','evidencias','carpeta','calendario','efem','reuniones','acudientes','observador','docs','proyectos','biblioteca','modulos','piar','guiaProf','didacticas','actividades','licencia','tour'];
+var FUNCS_CLIENTE=['horario','planeadores','notas','pend','evidencias','carpeta','calendario','efem','reuniones','acudientes','observador','acomp','piarSeg','docs','proyectos','biblioteca','fuentes','modulos','piar','guiaProf','didacticas','actividades','evaluacion','licencia','tour'];
 var FUNCS_TECNICO=['admin','demo','pres','clases','stats'].concat(FUNCS_CLIENTE);
 function funcList(){ return isTech()?FUNCS_TECNICO:FUNCS_CLIENTE; }
-function defAccesos(){ return isTech()?['admin','demo','pres','tour','clases','modulos']:['horario','planeadores','notas','piar','guiaProf','tour']; }
+function defAccesos(){ if(isTech()) return ['admin','demo','pres','tour','clases','modulos']; if(isCoord()) return ['acomp','piarSeg','reuniones','calendario','pend','tour']; return ['horario','planeadores','notas','piar','guiaProf','tour']; }
 function accesosActivos(){ var a=(S.accesos&&S.accesos.length)?S.accesos:defAccesos(); var ok=funcList(); return a.filter(function(k){return ok.indexOf(k)>=0;}); }
 function vAccedit(){
   var acs=accesosActivos();
@@ -306,16 +308,30 @@ function vInicio(){
   var acs=accesosActivos().map(function(k){ var f=FUNC_REG[k]||['•',k]; return [k, f[0], f[1], '', 'go']; });
   body+='<div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px"><h2 style="margin:0">Accesos rápidos</h2><div style="display:flex;gap:6px"><button class="btn line" style="width:auto;padding:6px 10px;margin:0;font-size:.82rem" onclick="go(\'accedit\')">✏️ Editar</button><button class="btn line" style="width:auto;padding:6px 10px;margin:0;font-size:.82rem" onclick="toggleVista()">'+(S.vista==='lista'?'▦':'☰')+'</button></div></div>';
   body+=acs.length?accesosHtml(acs):'<div class="card empty"><div class="big">⭐</div>Sin accesos rápidos. Toca "Editar" para elegir tus funciones.</div>';
-  body+='<h2>Mi día</h2>';
-  if(clases.length){ body+=clases.map(function(c){
-    return '<div class="card"><div class="row"><div class="ico">⏰</div><div class="gro"><b>'+esc(c.materia)+'</b><small>'+esc(c.hora||'')+(c.grado?' · '+esc(c.grado):'')+'</small></div></div></div>';
-  }).join(''); }
-  else { body+='<div class="card empty"><div class="big">🗓️</div>No tienes clases registradas para hoy.<br><button class="btn sec" style="margin-top:12px" onclick="resetTo(\'horario\')">Armar mi horario</button></div>'; }
   var hoyi=hoyISO();
-  var pend=(S.pendientes||[]).filter(function(t){ return !t.hecho && t.fecha && t.fecha<=hoyi; }).sort(function(a,b){ return (a.fecha||'').localeCompare(b.fecha||''); });
-  if(pend.length){ body+='<h2 style="margin-top:18px">Pendientes de hoy</h2>';
-    body+=pend.slice(0,4).map(function(t){ var venc=t.fecha<hoyi; return '<div class="card tap" onclick="resetTo(\'pend\')"><div class="row"><div class="ico">✅</div><div class="gro"><b>'+esc(t.txt)+'</b><small style="'+(venc?'color:var(--danger)':'')+'">'+fmtFecha(t.fecha)+' · '+diasA(t.fecha)+'</small></div><span class="chev">›</span></div></div>'; }).join(''); }
-  var prox=(S.calendario||[]).filter(function(e){return (e.fecha||'')>=hoyi;}).sort(function(a,b){return (a.fecha||'').localeCompare(b.fecha||'');}).slice(0,3);
+  var pendHoy=(S.pendientes||[]).filter(function(t){ return !t.hecho && t.fecha && t.fecha<=hoyi; }).sort(function(a,b){ return (a.fecha||'').localeCompare(b.fecha||''); });
+  var evHoy=(S.calendario||[]).filter(function(e){ return (e.fecha||'')===hoyi; });
+  function _pendCard(t){ var venc=t.fecha<hoyi; return '<div class="card tap" onclick="resetTo(\'pend\')"><div class="row"><div class="ico">✅</div><div class="gro"><b>'+esc(t.txt)+'</b><small style="'+(venc?'color:var(--danger)':'')+'">'+(venc?'Vencido · ':'Hoy · ')+fmtFecha(t.fecha)+'</small></div><span class="chev">›</span></div></div>'; }
+  function _evCard(e){ return '<div class="card tap" onclick="resetTo(\'calendario\')"><div class="row"><div class="ico">'+calIco(e.tipo)+'</div><div class="gro"><b>'+esc(e.titulo||e.tipo)+'</b><small>Hoy · '+fmtFecha(e.fecha)+'</small></div><span class="chev">›</span></div></div>'; }
+  if(isCoord()){
+    body+='<h2>Mi gestión</h2>';
+    var revs=(S.piarSeg||[]).filter(function(p){ return p.revision && p.estado!=='cerr' && diasDesde(p.revision)>=-21; }).sort(function(a,b){ return (a.revision||'').localeCompare(b.revision||''); }).slice(0,4);
+    if(revs.length){ body+=revs.map(function(p){ var due=p.revision<=hoyi; return '<div class="card tap" onclick="resetTo(\'piarSeg\')"><div class="row"><div class="ico">🧾</div><div class="gro"><b>Revisión PIAR · '+esc(p.est||'')+'</b><small style="'+(due?'color:var(--danger)':'')+'">'+fmtFecha(p.revision)+' · '+diasA(p.revision)+'</small></div><span class="chev">›</span></div></div>'; }).join(''); }
+    body+=pendHoy.slice(0,4).map(_pendCard).join('');
+    body+=evHoy.map(_evCard).join('');
+    body+='<div class="grid2">'+
+      '<div class="card tap" onclick="go(\'acomp\')"><div class="ico">🧑‍🏫</div><b style="display:block">Acompañamiento</b><small class="muted">Visitas de aula</small></div>'+
+      '<div class="card tap" onclick="go(\'piarSeg\')"><div class="ico">🧾</div><b style="display:block">Seguimiento PIAR</b><small class="muted">Panorama de la sede</small></div></div>';
+  } else {
+    body+='<h2>Mi día</h2>';
+    var ag='';
+    ag+=clases.map(function(c){ return '<div class="card"><div class="row"><div class="ico">⏰</div><div class="gro"><b>'+esc(c.materia)+'</b><small>'+esc(c.hora||'')+(c.grado?' · '+esc(c.grado):'')+'</small></div></div></div>'; }).join('');
+    ag+=pendHoy.slice(0,5).map(_pendCard).join('');
+    ag+=evHoy.map(_evCard).join('');
+    if(ag) body+=ag;
+    else body+='<div class="card empty"><div class="big">✨</div>Hoy está despejado: sin clases, pendientes ni eventos.<div style="margin-top:12px"><button class="btn sec" style="width:auto;margin:0 4px" onclick="resetTo(\'horario\')">Armar mi horario</button><button class="btn line" style="width:auto;margin:0 4px" onclick="go(\'pend\')">+ Pendiente</button></div></div>';
+  }
+  var prox=(S.calendario||[]).filter(function(e){return (e.fecha||'')>hoyi;}).sort(function(a,b){return (a.fecha||'').localeCompare(b.fecha||'');}).slice(0,3);
   if(prox.length){ body+='<h2 style="margin-top:18px">Próximas fechas</h2>';
     body+=prox.map(function(e){ return '<div class="card tap" onclick="resetTo(\'calendario\')"><div class="row"><div class="ico">'+calIco(e.tipo)+'</div><div class="gro"><b>'+esc(e.titulo||e.tipo)+'</b><small>'+fmtFecha(e.fecha)+' · '+diasA(e.fecha)+'</small></div><span class="chev">›</span></div></div>'; }).join(''); }
   return shell('Égida','El amparo del maestro', body, false);
@@ -324,15 +340,32 @@ function vInicio(){
 /* ----- Asistente PIAR ----- */
 var PIAR=null;
 function loadPiar(){ if(PIAR) return PIAR; try{ PIAR=JSON.parse(NB.asset('piar_index.json')||'[]'); }catch(e){ PIAR=[]; } return PIAR; }
+function piarNorm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+function piarCatCards(cats){
+  return cats.map(function(c,i){
+    var ico={'01_NORMATIVA_COLOMBIA':'⚖️','02_BASES_DUA_Y_DERECHOS':'🧭','03_PERFILES_Y_NECESIDADES':'🧠','04_PIAR_DUA_PLANTILLAS':'📝','05_RUTAS_ESCOLARES_Y_PROTECCION':'🛡️','06_ACTIVIDADES_Y_FICHAS':'🎲','07_AGENTES_Y_BUSQUEDA':'💡','08_BANCO_DE_HERRAMIENTAS':'🧰'}[c.id]||'📘';
+    return '<div class="card tap" onclick="go(\'piarCat\','+i+')"><div class="row"><div class="ico">'+ico+'</div><div class="gro"><b>'+esc(c.name)+'</b><small>'+c.items.length+' recursos</small></div><span class="chev">›</span></div></div>';
+  }).join('');
+}
 function vPiar(){
   var cats=loadPiar();
   var body='<div class="note">⭐ El Asistente PIAR <b>orienta</b> al docente; <b>no diagnostica</b>. El PIAR no es un diagnóstico. Fuentes oficiales.</div>';
   if(!cats.length){ body+='<div class="empty">No se pudo cargar el contenido.</div>'; return shell('Asistente PIAR','',body,false); }
-  body+=cats.map(function(c,i){
-    var ico={'01_NORMATIVA_COLOMBIA':'⚖️','02_BASES_DUA_Y_DERECHOS':'🧭','03_PERFILES_Y_NECESIDADES':'🧠','04_PIAR_DUA_PLANTILLAS':'📝','05_RUTAS_ESCOLARES_Y_PROTECCION':'🛡️','06_ACTIVIDADES_Y_FICHAS':'🎲','07_AGENTES_Y_BUSQUEDA':'💡','08_BANCO_DE_HERRAMIENTAS':'🧰'}[c.id]||'📘';
-    return '<div class="card tap" onclick="go(\'piarCat\','+i+')"><div class="row"><div class="ico">'+ico+'</div><div class="gro"><b>'+esc(c.name)+'</b><small>'+c.items.length+' recursos</small></div><span class="chev">›</span></div></div>';
-  }).join('');
+  body+='<input class="search" placeholder="🔎 Buscar en todo el PIAR…" oninput="piarGlobal(this.value)">';
+  body+='<div id="piarHome">'+piarCatCards(cats)+'</div>';
+  body+=fuentesCard();
   return shell('Asistente PIAR','Inclusión a la mano', body, false);
+}
+function piarGlobal(q){
+  var cats=loadPiar(), box=document.getElementById('piarHome'); if(!box) return;
+  var nq=piarNorm((q||'').trim());
+  if(!nq){ box.innerHTML=piarCatCards(cats); return; }
+  var res=[];
+  cats.forEach(function(c,ci){ var cm=piarNorm(c.name).indexOf(nq)>=0; c.items.forEach(function(it,ii){ if(cm||piarNorm(it.t).indexOf(nq)>=0) res.push({ci:ci,ii:ii,t:it.t,cat:c.name}); }); });
+  if(!res.length){ box.innerHTML='<div class="empty"><div class="big">🔎</div>Sin resultados para «'+esc(q)+'».</div>'; return; }
+  box.innerHTML='<div class="muted" style="margin:6px 2px">'+res.length+' resultado'+(res.length>1?'s':'')+'</div>'+res.map(function(r){
+    return '<div class="card tap" onclick="go(\'piarDoc\',{c:'+r.ci+',i:'+r.ii+'})"><div class="row"><div class="gro"><b>'+esc(r.t)+'</b><small>'+esc(r.cat)+'</small></div><span class="chev">›</span></div></div>';
+  }).join('');
 }
 function vPiarCat(){
   var c=loadPiar()[cur().arg]; if(!c) return resetTo('piar');
@@ -349,8 +382,8 @@ function piarItems(items){
   }).join('');
 }
 function piarFilter(q){
-  q=(q||'').toLowerCase();
-  var items=window._piarCat.items.filter(function(it){ return it.t.toLowerCase().indexOf(q)>=0; });
+  var nq=piarNorm(q);
+  var items=window._piarCat.items.filter(function(it){ return piarNorm(it.t).indexOf(nq)>=0; });
   var box=document.getElementById('piarList'); if(box) box.innerHTML=piarItems(items);
 }
 function vPiarDoc(){
@@ -413,14 +446,34 @@ function delHorario(i){ if(confirm('¿Quitar esta clase?')){ S.horario.splice(i,
 function masTiles(keys){
   return '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 4px">'+keys.map(function(k){ var f=FUNC_REG[k]||['•',k]; return '<div class="card tap" style="text-align:center;padding:16px 6px;margin:0" onclick="go(\''+k+'\')"><div class="ico" style="margin:0 auto 6px">'+f[0]+'</div><b style="font-size:.84rem;line-height:1.15">'+esc(f[1])+'</b></div>'; }).join('')+'</div>';
 }
+function masGroups(){
+  var g=[];
+  if(isTech()) g.push(['🔧 Técnico',['admin','demo','pres','clases','stats']]);
+  g.push(['📚 Mi clase',['horario','planeadores','notas','pend','observador','evidencias']]);
+  g.push(['🧩 Inclusión y recursos',['piar','guiaProf','modulos','didacticas','actividades','evaluacion']]);
+  g.push(['🧑‍💼 Coordinación',['acomp','piarSeg']]);
+  g.push(['🏫 Institucional',['acudientes','reuniones','calendario','efem','proyectos']]);
+  g.push(['📁 Documentos y archivos',['docs','biblioteca','fuentes','carpeta']]);
+  g.push(['🔑 Cuenta',['licencia']]);
+  return g;
+}
+function masGrouped(){
+  var html=masGroups().map(function(g){ return '<h2 style="margin:14px 0 0">'+g[0]+'</h2>'+masTiles(g[1]); }).join('');
+  html+='<div class="card tap" style="margin-top:16px" onclick="go(\'config\')"><div class="row"><div class="ico">⚙️</div><div class="gro"><b>Configuración</b><small>Accesos rápidos, fondo y colores, copia, actualizaciones, guía</small></div><span class="chev">›</span></div></div>';
+  return html;
+}
+function masBuscar(q){
+  var box=document.getElementById('masBody'); if(!box) return;
+  var nq=piarNorm((q||'').trim());
+  if(!nq){ box.innerHTML=masGrouped(); return; }
+  var keys=funcList().filter(function(k){ var f=FUNC_REG[k]||['',k]; return piarNorm(f[1]).indexOf(nq)>=0; });
+  if(!keys.length){ box.innerHTML='<div class="empty"><div class="big">🔎</div>Ninguna función coincide con «'+esc(q)+'».</div>'; return; }
+  box.innerHTML='<div class="muted" style="margin:8px 2px 0">'+keys.length+(keys.length>1?' funciones':' función')+'</div>'+masTiles(keys);
+}
 function vMas(){
-  var body='';
-  if(isTech()) body+='<h2 style="margin:4px 0 0">🔧 Técnico</h2>'+masTiles(['admin','demo','pres','clases','stats']);
-  body+='<h2 style="margin:14px 0 0">📚 Mi clase</h2>'+masTiles(['horario','planeadores','notas','evidencias','observador','pend']);
-  body+='<h2 style="margin:14px 0 0">🏫 Institucional</h2>'+masTiles(['docs','calendario','efem','reuniones','acudientes','proyectos']);
-  body+='<h2 style="margin:14px 0 0">📦 Contenido</h2>'+masTiles(['modulos','carpeta','biblioteca','piar','guiaProf','didacticas','actividades','licencia']);
-  body+='<div class="card tap" style="margin-top:16px" onclick="go(\'config\')"><div class="row"><div class="ico">⚙️</div><div class="gro"><b>Configuración</b><small>Accesos rápidos, fondo y colores, copia, actualizaciones, guía</small></div><span class="chev">›</span></div></div>';
-  return shell('Más','Herramientas por categoría', body, false);
+  var body='<input class="search" placeholder="🔎 Buscar función…" oninput="masBuscar(this.value)">';
+  body+='<div id="masBody">'+masGrouped()+'</div>';
+  return shell('Más','Todas tus herramientas', body, false);
 }
 function vAcercaDe(){
   var body='';
@@ -527,11 +580,13 @@ function newEvFolder(){ var n=prompt('Nombre de la carpeta (p. ej. "Izada de ban
 function vEvFolder(){
   var name=cur().arg;
   var body='<button class="btn" onclick="NB.evCapture&&NB.evCapture('+JSON.stringify(name).replace(/"/g,'&quot;')+')">📷 Tomar foto</button>';
+  if(NB.scanDoc) body+='<button class="btn line" onclick="NB.scanDoc('+JSON.stringify(name).replace(/"/g,'&quot;')+')">🖨️ Escanear documento (B/N)</button>';
   var fold=[]; try{ fold=JSON.parse(NB.evFolders?NB.evFolders():'[]'); }catch(e){}
   var f=fold.filter(function(x){return x.name===name;})[0];
   var n=f?f.count:0;
-  body+='<div class="card center"><div style="font-size:40px">🖼️</div><b>'+n+' foto'+(n===1?'':'s')+'</b><p class="muted">Guardadas en esta carpeta. Ábrelas desde la galería o pásalas al PC.</p></div>';
-  return shell(esc(name),'Toca "Tomar foto" para agregar', body, true);
+  var sub=NB.scanDoc?'El escáner recorta, endereza y deja la hoja en blanco y negro.':'Guardadas en esta carpeta. Ábrelas desde la galería o pásalas al PC.';
+  body+='<div class="card center"><div style="font-size:40px">🖼️</div><b>'+n+' archivo'+(n===1?'':'s')+'</b><p class="muted">'+sub+'</p></div>';
+  return shell(esc(name),'Foto o documento escaneado', body, true);
 }
 
 /* ----- Acudientes (sin guardarlos en el celular) ----- */
@@ -594,6 +649,27 @@ function vAcuReg(){
 }
 
 /* ----- Biblioteca MEN (visor de PDF) ----- */
+/* ---------- Fuentes oficiales (MEN / Colombia Aprende / ICFES) ---------- */
+function abrirUrl(u){ if(!u) return; try{ if(NB.open){ NB.open(u); return; } }catch(e){} try{ if(NB.openExt){ NB.openExt(u); return; } }catch(e){} try{ window.open(u,'_blank'); }catch(e){} }
+function fuentesCard(){ return '<div class="card tap" onclick="go(\'fuentes\')"><div class="row"><div class="ico">🌐</div><div class="gro"><b>Fuentes oficiales</b><small>Colombia Aprende · MEN · ICFES y documentos del Ministerio</small></div><span class="chev">›</span></div></div>'; }
+function vFuentes(){
+  var enApp=[
+    ['📘','DBA y documentos del MEN','Consulta los DBA por grado y abre los PDF oficiales, sin internet.','dba'],
+    ['📚','Biblioteca MEN','Los PDF del colegio y del Ministerio guardados en tu equipo.','biblioteca'],
+    ['⚖️','Normativa (Asistente PIAR)','Leyes y decretos de inclusión, dentro de la app.','piar']
+  ];
+  var web=[
+    ['🌐','Colombia Aprende','Portal educativo oficial del MEN: DBA, mallas, recursos y más.','https://www.colombiaaprende.edu.co/'],
+    ['🏛️','Ministerio de Educación (MEN)','Normativa, lineamientos y trámites oficiales.','https://www.mineducacion.gov.co/'],
+    ['📝','ICFES','Pruebas Saber y orientaciones de evaluación.','https://www.icfes.gov.co/']
+  ];
+  var body='<div class="note">🌐 Atajos a las <b>fuentes oficiales</b> del Ministerio de Educación. Lo de «en la app» funciona <b>sin conexión</b>; los portales <b>requieren internet</b> y abren en tu navegador.</div>';
+  body+='<h3>En la app (sin internet)</h3>';
+  body+=enApp.map(function(a){ return '<div class="card tap" onclick="go(\''+a[3]+'\')"><div class="row"><div class="ico">'+a[0]+'</div><div class="gro"><b>'+esc(a[1])+'</b><small>'+esc(a[2])+'</small></div><span class="chev">›</span></div></div>'; }).join('');
+  body+='<h3 style="margin-top:14px">Portales oficiales <span class="muted" style="font-weight:400;font-size:.8rem">(requiere internet)</span></h3>';
+  body+=web.map(function(a){ return '<div class="card tap" onclick="abrirUrl('+JSON.stringify(a[3]).replace(/"/g,'&quot;')+')"><div class="row"><div class="ico">'+a[0]+'</div><div class="gro"><b>'+esc(a[1])+'</b><small>'+esc(a[2])+'</small></div><span class="chev">↗</span></div></div>'; }).join('');
+  return shell('Fuentes oficiales','Ministerio de Educación', body, true);
+}
 function vBiblioteca(){
   var body='';
   if(!evPerm()){
@@ -603,6 +679,7 @@ function vBiblioteca(){
   var lib=[]; try{ lib=JSON.parse(NB.libTree?NB.libTree():'[]'); }catch(e){}
   if(!lib.length){
     body+='<div class="card empty"><div class="big">📚</div><b>Aún no hay documentos</b><p class="muted">Copia la carpeta <b>EGIDA/Biblioteca</b> (DBA, mallas, lineamientos y estándares del MEN) a tu teléfono y aparecerán aquí, organizados por área.</p></div>';
+    body+=fuentesCard();
     return shell('Biblioteca MEN','Documentos oficiales sin internet', body, true);
   }
   body+='<div class="note">📖 Documentos oficiales del Ministerio de Educación. Tócalos para abrirlos.</div>';
@@ -610,6 +687,7 @@ function vBiblioteca(){
     var n=g.pdfs.length;
     return '<div class="card tap" onclick="go(\'libGroup\','+i+')"><div class="row"><div class="ico">📁</div><div class="gro"><b>'+esc(g.name)+'</b><small>'+n+' documento'+(n===1?'':'s')+'</small></div><span class="chev">›</span></div></div>';
   }).join('');
+  body+=fuentesCard();
   window._lib=lib;
   return shell('Biblioteca MEN','Documentos oficiales sin internet', body, true);
 }
@@ -956,6 +1034,16 @@ function vActividades(){
   return shell('Actividades lúdicas','Juegos y dinámicas listos para usar', body, true);
 }
 
+/* ----- Banco de evaluación y rúbricas ----- */
+function loadEVAL(){ if(window._eval) return window._eval; try{ window._eval=JSON.parse(NB.asset('evaluacion_instrumentos.json')); }catch(e){ window._eval={cats:[]}; } return window._eval; }
+function openEVAL(i){ var a=loadEVAL(); var c=(a.cats||[])[i]; if(!c) return; window._guia={head:(c.ic?c.ic+' ':'')+c.t, title:'Evaluación y rúbricas', md:c.md||''}; go('guia'); }
+function vEvaluacion(){
+  var a=loadEVAL();
+  var body='<div class="note">📏 '+esc(a.intro||'')+'</div>';
+  body+=(a.cats||[]).map(function(c,i){ return '<div class="card tap" onclick="openEVAL('+i+')"><div class="row"><div class="ico">'+(c.ic||'📏')+'</div><div class="gro"><b>'+esc(c.t)+'</b><small>'+esc(c.resumen||'')+'</small></div><span class="chev">›</span></div></div>'; }).join('');
+  return shell('Evaluación y rúbricas','Instrumentos listos para usar · Decreto 1290', body, true);
+}
+
 /* ----- Guía del profesor (en el esqueleto de la app) ----- */
 var _gpNivel=null, _gpMat=null;
 function loadGP(){ if(window._gp) return window._gp; try{ window._gp=JSON.parse(NB.asset('guias_profesor.json')); }catch(e){ window._gp={niveles:{},guias:{}}; } return window._gp; }
@@ -985,7 +1073,8 @@ function vGuiaProf(){
 }
 function openPlanGuia(i){ var p=(S.planeadores||[])[i]; if(!p||!p.guia) return; window._guia={head:'Guía didáctica', title:p.titulo, md:p.guia}; go('guia'); }
 function openPlanSec(i,si){ var p=(S.planeadores||[])[i]; var s=p&&(p.secciones||[])[si]; if(!s) return; window._guia={head:s.t||'Sección', title:(p.titulo||'')+' — '+(s.t||''), md:s.md||''}; go('guia'); }
-function vGuia(){ var g=window._guia||{}; return shell(g.head||'Guía didáctica', g.title||'', '<div class="doc">'+md(g.md||'Sin guía.')+'</div>', true); }
+function printGuia(){ var g=window._guia||{}; imprimir(g.title||g.head||'Documento', md(g.md||'')); }
+function vGuia(){ var g=window._guia||{}; var pb='<button class="btn line" style="width:auto;padding:8px 12px;margin:0 0 10px" onclick="printGuia()">🖨️ Imprimir / PDF</button>'; return shell(g.head||'Guía didáctica', g.title||'', pb+'<div class="doc">'+md(g.md||'Sin guía.')+'</div>', true); }
 function importMod(i){
   var m=(window._mods||[])[i]; if(!m) return;
   var pls=m.planeadores||[]; if(!pls.length){ alert('Este módulo no trae planeadores.'); return; }
@@ -1497,6 +1586,80 @@ function pdfObs(){ var os=(S.observador||[]).slice().sort(function(a,b){ return 
   imprimir('Observador del estudiante', c);
 }
 
+function isCoord(){ return (S.perfilTipo||'')==='coordinador'; }
+
+/* ---------- Coordinación / Rectoría: Acompañamiento a docentes ---------- */
+var ACOMP_CRIT=['Planeación de la clase','Ambiente y manejo de aula','Estrategias de enseñanza (DUA/inclusión)','Evaluación y retroalimentación'];
+var ACOMP_NIV=[['L','Logrado','#16a34a'],['P','En proceso','#c7893a'],['M','Por mejorar','#c2453f']];
+function acompNiv(code){ for(var i=0;i<ACOMP_NIV.length;i++) if(ACOMP_NIV[i][0]===code) return ACOMP_NIV[i]; return ['','','']; }
+function vAcomp(){
+  var a=(S.acomp||[]).slice().sort(function(x,y){ return (y.fecha||'').localeCompare(x.fecha||''); });
+  var body='<div class="note">🧑‍🏫 Registra tus <b>visitas de acompañamiento en el aula</b> a cada docente, con una rúbrica corta y compromisos. Información <b>reservada</b>: queda solo en tu teléfono.</div>';
+  body+='<button class="btn" onclick="go(\'acompNew\')">+ Nueva visita</button>';
+  if(a.length) body+='<button class="btn line" onclick="pdfAcomp()">🖨️ Imprimir / PDF de acompañamientos</button>';
+  if(!a.length){ body+='<div class="card empty"><div class="big">🧑‍🏫</div>Aún no hay visitas registradas. Toca «+ Nueva visita».</div>'; }
+  else body+=a.map(function(o){
+    var chips=ACOMP_CRIT.map(function(c,i){ var n=acompNiv((o.rub||{})['c'+i]); return n[0]?'<span class="pill" style="background:'+n[2]+'22;color:'+n[2]+'">'+esc(n[1])+'</span>':''; }).join('');
+    return '<div class="card"><div class="row"><div class="ico">🧑‍🏫</div><div class="gro"><b>'+esc(o.docente||'(docente)')+'</b><small>'+(o.area?esc(o.area)+' · ':'')+fmtFecha(o.fecha)+'</small></div><button class="btn line" style="width:auto;padding:6px 10px;margin:0;color:var(--danger)" onclick="delAcomp('+JSON.stringify(o.id).replace(/"/g,'&quot;')+')">✕</button></div>'+(chips?'<div style="margin:8px 0 0">'+chips+'</div>':'')+(o.fort?'<p style="margin:8px 0 0"><b>Fortalezas:</b> '+esc(o.fort)+'</p>':'')+(o.comp?'<p style="margin:6px 0 0"><b>Compromisos:</b> '+esc(o.comp)+'</p>':'')+'</div>';
+  }).join('');
+  return shell('Acompañamiento a docentes','Visitas de aula', body, true);
+}
+function vAcompNew(){
+  var crit=ACOMP_CRIT.map(function(c,i){ return '<label>'+esc(c)+'</label><select id="a_c'+i+'">'+ACOMP_NIV.map(function(n){return '<option value="'+n[0]+'">'+n[1]+'</option>';}).join('')+'</select>'; }).join('');
+  var body='<div class="card"><label>Docente</label><input id="a_doc" placeholder="Nombre del docente">'+
+    '<label>Área / Grado (opcional)</label><input id="a_area" placeholder="Matemáticas · 5°">'+
+    '<label>Fecha</label><input id="a_fec" type="date" value="'+hoyISO()+'">'+
+    '<div class="note" style="margin:12px 0 2px">Rúbrica de observación</div>'+crit+
+    '<label>Fortalezas observadas</label><textarea id="a_fort" rows="3" placeholder="Lo que el docente hace bien…"></textarea>'+
+    '<label>Compromisos / mejoras</label><textarea id="a_comp" rows="3" placeholder="Acuerdos para la próxima visita…"></textarea>'+
+    '<button class="btn" onclick="addAcomp()">Guardar visita</button></div>';
+  return shell('Nueva visita de aula','', body, true);
+}
+function addAcomp(){ var d=(document.getElementById('a_doc').value||'').trim(); if(!d){ alert('Escribe el nombre del docente'); return; } var rub={}; for(var i=0;i<ACOMP_CRIT.length;i++){ rub['c'+i]=document.getElementById('a_c'+i).value; } S.acomp=S.acomp||[]; S.acomp.push({id:uid(),docente:d,area:(document.getElementById('a_area').value||'').trim(),fecha:document.getElementById('a_fec').value||hoyISO(),rub:rub,fort:(document.getElementById('a_fort').value||'').trim(),comp:(document.getElementById('a_comp').value||'').trim()}); save(); goBack(); }
+function delAcomp(id){ if(!confirm('¿Eliminar esta visita?')) return; var a=S.acomp||[]; for(var i=0;i<a.length;i++){ if(a[i].id===id){ a.splice(i,1); break; } } save(); render(); }
+function pdfAcomp(){ var a=(S.acomp||[]).slice().sort(function(x,y){ return (x.docente||'').localeCompare(y.docente||'')||(x.fecha||'').localeCompare(y.fecha||''); }); if(!a.length) return;
+  var c=a.map(function(o){ var r=ACOMP_CRIT.map(function(cr,i){ var n=acompNiv((o.rub||{})['c'+i]); return '<li>'+esc(cr)+': <b>'+(n[1]||'—')+'</b></li>'; }).join(''); return '<h3>'+esc(o.docente||'')+(o.area?' — '+esc(o.area):'')+'</h3><div class="meta">Visita de aula · '+fmtFecha(o.fecha)+'</div><ul>'+r+'</ul>'+(o.fort?'<p><b>Fortalezas:</b> '+esc(o.fort)+'</p>':'')+(o.comp?'<p><b>Compromisos:</b> '+esc(o.comp)+'</p>':''); }).join('');
+  imprimir('Acompañamiento a docentes', c);
+}
+
+/* ---------- Coordinación / Rectoría: Seguimiento PIAR institucional ---------- */
+var PIARSEG_EST=[['carac','Caracterización','📝','#6b7280'],['elab','PIAR elaborado','📄','#2563eb'],['seg','En seguimiento','🔄','#16a34a'],['cerr','Cerrado','✅','#64748b']];
+function piarSegEst(code){ for(var i=0;i<PIARSEG_EST.length;i++) if(PIARSEG_EST[i][0]===code) return PIARSEG_EST[i]; return PIARSEG_EST[0]; }
+function vPiarSeg(){
+  var a=(S.piarSeg||[]).slice().sort(function(x,y){ var rx=x.revision||'9999', ry=y.revision||'9999'; return rx.localeCompare(ry)||(x.est||'').localeCompare(y.est||''); });
+  var body='<div class="note">🧾 Lleva el <b>panorama de inclusión</b> de tu sede: estudiantes con PIAR, su estado y la próxima revisión. Información <b>reservada</b>: queda solo en tu teléfono.</div>';
+  body+='<button class="btn" onclick="go(\'piarSegNew\')">+ Nuevo estudiante</button>';
+  if(a.length) body+='<button class="btn line" onclick="pdfPiarSeg()">🖨️ Imprimir / PDF del seguimiento</button>';
+  if(!a.length){ body+='<div class="card empty"><div class="big">🧾</div>Aún no hay estudiantes registrados. Toca «+ Nuevo estudiante».</div>'; return shell('Seguimiento PIAR','Panorama institucional', body, true); }
+  var hoyi=hoyISO();
+  body+=a.map(function(o){ var e=piarSegEst(o.estado); var due=o.revision&&o.revision<=hoyi;
+    var rev=o.revision?('<small style="'+(due?'color:var(--danger);font-weight:700':'color:var(--mut)')+'">📅 '+fmtFecha(o.revision)+(due?' · revisión vencida':'')+'</small>'):'';
+    return '<div class="card"><div class="row"><div class="ico">'+e[2]+'</div><div class="gro"><b>'+esc(o.est||'(estudiante)')+'</b><small>'+(o.grado?esc(o.grado)+' · ':'')+(o.cond?esc(o.cond):'')+'</small></div><button class="btn line" style="width:auto;padding:6px 10px;margin:0;color:var(--danger)" onclick="delPiarSeg('+JSON.stringify(o.id).replace(/"/g,'&quot;')+')">✕</button></div>'+
+      '<div class="row2" style="margin:8px 0 0;gap:10px"><select style="width:auto;padding:8px 10px" onchange="piarSegEstado('+JSON.stringify(o.id).replace(/"/g,'&quot;')+',this.value)">'+PIARSEG_EST.map(function(s){return '<option value="'+s[0]+'"'+(s[0]===o.estado?' selected':'')+'>'+s[1]+'</option>';}).join('')+'</select>'+rev+'</div>'+
+      (o.notas?'<p style="margin:8px 0 0">'+esc(o.notas)+'</p>':'')+'</div>';
+  }).join('');
+  return shell('Seguimiento PIAR','Panorama institucional', body, true);
+}
+function vPiarSegNew(){
+  var est=PIARSEG_EST.map(function(s){ return '<option value="'+s[0]+'">'+s[1]+'</option>'; }).join('');
+  var body='<div class="card"><label>Estudiante</label><input id="ps_est" placeholder="Nombre del estudiante">'+
+    '<label>Grado (opcional)</label><input id="ps_gra" placeholder="3°">'+
+    '<label>Condición o necesidad orientativa (opcional)</label><input id="ps_cond" placeholder="Ej: apoyo en lectura">'+
+    '<label>Estado</label><select id="ps_est2">'+est+'</select>'+
+    '<label>Próxima revisión (opcional)</label><input id="ps_rev" type="date">'+
+    '<label>Notas</label><textarea id="ps_notas" rows="4" placeholder="Acuerdos, apoyos, responsables…"></textarea>'+
+    '<div class="note" style="margin-top:10px">El PIAR orienta; no diagnostica. Cuida la privacidad del estudiante.</div>'+
+    '<button class="btn" onclick="addPiarSeg()">Guardar</button></div>';
+  return shell('Nuevo estudiante con PIAR','', body, true);
+}
+function addPiarSeg(){ var e=(document.getElementById('ps_est').value||'').trim(); if(!e){ alert('Escribe el nombre del estudiante'); return; } S.piarSeg=S.piarSeg||[]; S.piarSeg.push({id:uid(),est:e,grado:(document.getElementById('ps_gra').value||'').trim(),cond:(document.getElementById('ps_cond').value||'').trim(),estado:document.getElementById('ps_est2').value,revision:document.getElementById('ps_rev').value||'',notas:(document.getElementById('ps_notas').value||'').trim()}); save(); goBack(); }
+function piarSegEstado(id,v){ var a=S.piarSeg||[]; for(var i=0;i<a.length;i++){ if(a[i].id===id){ a[i].estado=v; break; } } save(); render(); }
+function delPiarSeg(id){ if(!confirm('¿Quitar a este estudiante del seguimiento?')) return; var a=S.piarSeg||[]; for(var i=0;i<a.length;i++){ if(a[i].id===id){ a.splice(i,1); break; } } save(); render(); }
+function pdfPiarSeg(){ var a=(S.piarSeg||[]).slice().sort(function(x,y){ return (x.grado||'').localeCompare(y.grado||'')||(x.est||'').localeCompare(y.est||''); }); if(!a.length) return;
+  var c=a.map(function(o){ var e=piarSegEst(o.estado); return '<h3>'+esc(o.est||'')+(o.grado?' ('+esc(o.grado)+')':'')+'</h3><div class="meta">'+e[1]+(o.revision?' · revisión '+fmtFecha(o.revision):'')+'</div>'+(o.cond?'<p><b>Necesidad:</b> '+esc(o.cond)+'</p>':'')+(o.notas?txtHtml(o.notas):''); }).join('');
+  imprimir('Seguimiento PIAR institucional', c);
+}
+
 /* ---------- Efemérides escolares de Colombia (consulta + añadir al calendario) ---------- */
 var EFEM=[
   {m:1,d:null,t:'Inicio del año escolar',ic:'📚',n:'Bienvenida y empalme'},
@@ -1560,7 +1723,7 @@ window.egidaAppUpd=function(json){
 function appUpdCheck(){ try{ if(NB.appUpd) NB.appUpd(); }catch(e){} }
 
 var VIEWS={ inicio:vInicio, bienvenida:vBienvenida, pend:vPendientes, observador:vObservador, obsNew:vObsNew, efem:vEfem, piar:vPiar, piarCat:vPiarCat, piarDoc:vPiarDoc, horario:vHorario, horarioNew:vHorarioNew, mas:vMas, planeadores:vPlaneadores, planNew:vPlanNew, planDet:vPlanDet, evidencias:vEvidencias, evFolder:vEvFolder, acudientes:vAcudientes, acuNew:vAcuNew, acuSend:vAcuSend, acuReg:vAcuReg, biblioteca:vBiblioteca, libGroup:vLibGroup, notas:vNotas, modulos:vModulos, progreso:vProgreso, calendario:vCalendario, calNew:vCalNew, docs:vDocs, clases:vClases, grupoNew:vGrupoNew, grupo:vGrupo, gnotas:vGNotas, gasist:vGAsist, stats:vStats, demo:vDemo, admin:vAdmin, tour:vTour, pres:vPres, fondo:vFondo, backup:vBackup, actualizar:vActualizar,
-  reuniones:vReuniones, reuNew:vReunionNew, reuDet:vReunion, proyectos:vProyectos, proyNew:vProyectoNew, proyDet:vProyecto, modDet:vModDet, licencia:vLicencia, acerca:vAcercaDe, guia:vGuia, guiaProf:vGuiaProf, actividades:vActividades, didacticas:vDidacticas, carpeta:vCarpeta, config:vConfig, accedit:vAccedit, acces:vAccesibilidad, proyEgida:vProyectoEgida, dba:vDBA };
+  reuniones:vReuniones, reuNew:vReunionNew, reuDet:vReunion, proyectos:vProyectos, proyNew:vProyectoNew, proyDet:vProyecto, modDet:vModDet, licencia:vLicencia, acerca:vAcercaDe, guia:vGuia, guiaProf:vGuiaProf, actividades:vActividades, didacticas:vDidacticas, carpeta:vCarpeta, config:vConfig, accedit:vAccedit, acces:vAccesibilidad, proyEgida:vProyectoEgida, dba:vDBA, acomp:vAcomp, acompNew:vAcompNew, piarSeg:vPiarSeg, piarSegNew:vPiarSegNew, fuentes:vFuentes, evaluacion:vEvaluacion };
 function render(){
   var v=cur().v, fn=VIEWS[v]||vInicio;
   document.getElementById('app').innerHTML = fn();

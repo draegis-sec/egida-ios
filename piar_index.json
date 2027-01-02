@@ -4,47 +4,47 @@
   "name": "Normativa de Colombia",
   "items": [
    {
-    "t": "Decreto 1421 2017 PIAR",
+    "t": "Decreto 1421 de 2017 · PIAR",
     "p": "piar/01_NORMATIVA_COLOMBIA/Decreto_1421_2017_PIAR.md",
     "pdf": null
    },
    {
-    "t": "Ley 1098 2006 Infancia",
+    "t": "Ley 1098 de 2006 · Infancia",
     "p": "piar/01_NORMATIVA_COLOMBIA/Ley_1098_2006_Infancia.md",
     "pdf": null
    },
    {
-    "t": "Ley 1346 2009 Convencion",
+    "t": "Ley 1346 de 2009 · Convención",
     "p": "piar/01_NORMATIVA_COLOMBIA/Ley_1346_2009_Convencion.md",
     "pdf": null
    },
    {
-    "t": "Ley 1581 2012 Datos",
+    "t": "Ley 1581 de 2012 · Datos",
     "p": "piar/01_NORMATIVA_COLOMBIA/Ley_1581_2012_Datos.md",
     "pdf": null
    },
    {
-    "t": "Ley 1618 2013 Derechos discapacidad",
+    "t": "Ley 1618 de 2013 · Derechos de la discapacidad",
     "p": "piar/01_NORMATIVA_COLOMBIA/Ley_1618_2013_Derechos_discapacidad.md",
     "pdf": null
    },
    {
-    "t": "Ley 1620 2013 Convivencia",
+    "t": "Ley 1620 de 2013 · Convivencia",
     "p": "piar/01_NORMATIVA_COLOMBIA/Ley_1620_2013_Convivencia.md",
     "pdf": null
    },
    {
-    "t": "Ley 1996 2019 Capacidad legal",
+    "t": "Ley 1996 de 2019 · Capacidad legal",
     "p": "piar/01_NORMATIVA_COLOMBIA/Ley_1996_2019_Capacidad_legal.md",
     "pdf": null
    },
    {
-    "t": "Ley 2216 2022 Aprendizaje",
+    "t": "Ley 2216 de 2022 · Aprendizaje",
     "p": "piar/01_NORMATIVA_COLOMBIA/Ley_2216_2022_Aprendizaje.md",
     "pdf": null
    },
    {
-    "t": "Ley 2460 2025 Salud mental",
+    "t": "Ley 2460 de 2025 · Salud mental",
     "p": "piar/01_NORMATIVA_COLOMBIA/Ley_2460_2025_Salud_mental.md",
     "pdf": null
    }
@@ -60,12 +60,12 @@
     "pdf": null
    },
    {
-    "t": "DUA 3 0 y opciones",
+    "t": "DUA 3.0 y opciones",
     "p": "piar/02_BASES_DUA_Y_DERECHOS/DUA_3_0_y_opciones.md",
     "pdf": null
    },
    {
-    "t": "Enfoque de derechos y autonomia",
+    "t": "Enfoque de derechos y autonomía",
     "p": "piar/02_BASES_DUA_Y_DERECHOS/Enfoque_de_derechos_y_autonomia.md",
     "pdf": null
    },
@@ -75,12 +75,12 @@
     "pdf": null
    },
    {
-    "t": "PIAR no es diagnostico",
+    "t": "PIAR no es diagnóstico",
     "p": "piar/02_BASES_DUA_Y_DERECHOS/PIAR_no_es_diagnostico.md",
     "pdf": null
    },
    {
-    "t": "Privacidad infancia y discapacidad",
+    "t": "Privacidad, infancia y discapacidad",
     "p": "piar/02_BASES_DUA_Y_DERECHOS/Privacidad_infancia_y_discapacidad.md",
     "pdf": null
    }
@@ -106,22 +106,22 @@
     "pdf": null
    },
    {
-    "t": "Condiciones cronicas",
+    "t": "Condiciones crónicas",
     "p": "piar/03_PERFILES_Y_NECESIDADES/Condiciones_cronicas.md",
     "pdf": null
    },
    {
-    "t": "Depresion en menores",
+    "t": "Depresión en menores",
     "p": "piar/03_PERFILES_Y_NECESIDADES/Depresion_en_menores.md",
     "pdf": null
    },
    {
-    "t": "Dificultades coordinacion",
+    "t": "Dificultades de coordinación",
     "p": "piar/03_PERFILES_Y_NECESIDADES/Dificultades_coordinacion.md",
     "pdf": null
    },
    {
-    "t": "Dificultades funciones ejecutivas",
+    "t": "Dificultades en funciones ejecutivas",
     "p": "piar/03_PERFILES_Y_NECESIDADES/Dificultades_funciones_ejecutivas.md",
     "pdf": null
    },
@@ -151,7 +151,7 @@
     "pdf": null
    },
    {
-    "t": "Discapacidad multiple",
+    "t": "Discapacidad múltiple",
     "p": "piar/03_PERFILES_Y_NECESIDADES/Discapacidad_multiple.md",
     "pdf": null
    },
@@ -181,7 +181,7 @@
     "pdf": null
    },
    {
-    "t": "Regulacion emocional",
+    "t": "Regulación emocional",
     "p": "piar/03_PERFILES_Y_NECESIDADES/Regulacion_emocional.md",
     "pdf": null
    },
@@ -196,7 +196,7 @@
     "pdf": null
    },
    {
-    "t": "Tics Tourette",
+    "t": "Tics y Tourette",
     "p": "piar/03_PERFILES_Y_NECESIDADES/Tics_Tourette.md",
     "pdf": null
    },
@@ -242,7 +242,7 @@
   "name": "Plantillas PIAR y DUA",
   "items": [
    {
-    "t": "Acta equipo apoyos",
+    "t": "Acta del equipo de apoyos",
     "p": "piar/04_PIAR_DUA_PLANTILLAS/Acta_equipo_apoyos.md",
     "pdf": null
    },
@@ -252,17 +252,17 @@
     "pdf": null
    },
    {
-    "t": "Comunicacion docente familia",
+    "t": "Comunicación docente–familia",
     "p": "piar/04_PIAR_DUA_PLANTILLAS/Comunicacion_docente_familia.md",
     "pdf": null
    },
    {
-    "t": "Consentimiento intercambio informacion",
+    "t": "Consentimiento de intercambio de información",
     "p": "piar/04_PIAR_DUA_PLANTILLAS/Consentimiento_intercambio_informacion.md",
     "pdf": null
    },
    {
-    "t": "DUA Clase accesible",
+    "t": "DUA: clase accesible",
     "p": "piar/04_PIAR_DUA_PLANTILLAS/DUA_Clase_accesible.md",
     "pdf": null
    },
@@ -282,7 +282,7 @@
     "pdf": null
    },
    {
-    "t": "PIAR Modelo de apoyo",
+    "t": "PIAR: modelo de apoyo",
     "p": "piar/04_PIAR_DUA_PLANTILLAS/PIAR_Modelo_de_apoyo.md",
     "pdf": null
    },
@@ -292,12 +292,12 @@
     "pdf": null
    },
    {
-    "t": "Plan transicion escolar",
+    "t": "Plan de transición escolar",
     "p": "piar/04_PIAR_DUA_PLANTILLAS/Plan_transicion_escolar.md",
     "pdf": null
    },
    {
-    "t": "Remision interdisciplinaria",
+    "t": "Remisión interdisciplinaria",
     "p": "piar/04_PIAR_DUA_PLANTILLAS/Remision_interdisciplinaria.md",
     "pdf": null
    },
@@ -307,7 +307,7 @@
     "pdf": null
    },
    {
-    "t": "Voz y decision estudiante",
+    "t": "Voz y decisión del estudiante",
     "p": "piar/04_PIAR_DUA_PLANTILLAS/Voz_y_decision_estudiante.md",
     "pdf": null
    },
@@ -338,7 +338,7 @@
   "name": "Rutas de protección",
   "items": [
    {
-    "t": "Acoso violencia escolar",
+    "t": "Acoso y violencia escolar",
     "p": "piar/05_RUTAS_ESCOLARES_Y_PROTECCION/RUTA_Acoso_violencia_escolar.md",
     "pdf": null
    },
@@ -358,12 +358,12 @@
     "pdf": null
    },
    {
-    "t": "Maltrato negligencia",
+    "t": "Maltrato y negligencia",
     "p": "piar/05_RUTAS_ESCOLARES_Y_PROTECCION/RUTA_Maltrato_negligencia.md",
     "pdf": null
    },
    {
-    "t": "Negacion de ajustes",
+    "t": "Negación de ajustes",
     "p": "piar/05_RUTAS_ESCOLARES_Y_PROTECCION/RUTA_Negacion_de_ajustes.md",
     "pdf": null
    },
@@ -378,7 +378,7 @@
     "pdf": null
    },
    {
-    "t": "Transicion escolar",
+    "t": "Transición escolar",
     "p": "piar/05_RUTAS_ESCOLARES_Y_PROTECCION/RUTA_Transicion_escolar.md",
     "pdf": null
    },
@@ -394,27 +394,27 @@
   "name": "Actividades y fichas",
   "items": [
    {
-    "t": "Agenda visual del dia",
+    "t": "Agenda visual del día",
     "p": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Agenda_visual_del_dia.md",
     "pdf": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Agenda_visual_del_dia.pdf"
    },
    {
-    "t": "Checklist clase inclusiva",
+    "t": "Checklist de clase inclusiva",
     "p": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Checklist_clase_inclusiva.md",
     "pdf": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Checklist_clase_inclusiva.pdf"
    },
    {
-    "t": "Checklist tarea clara",
+    "t": "Checklist de tarea clara",
     "p": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Checklist_tarea_clara.md",
     "pdf": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Checklist_tarea_clara.pdf"
    },
    {
-    "t": "Descanso cuidado",
+    "t": "Descanso y cuidado",
     "p": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Descanso_cuidado.md",
     "pdf": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Descanso_cuidado.pdf"
    },
    {
-    "t": "Dibujar una solucion",
+    "t": "Dibujar una solución",
     "p": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Dibujar_una_solucion.md",
     "pdf": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Dibujar_una_solucion.pdf"
    },
@@ -479,27 +479,27 @@
     "pdf": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Pedir_una_pausa.pdf"
    },
    {
-    "t": "Plan de inicio semana",
+    "t": "Plan de inicio de semana",
     "p": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Plan_de_inicio_semana.md",
     "pdf": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Plan_de_inicio_semana.pdf"
    },
    {
-    "t": "Primero luego",
+    "t": "Primero – luego",
     "p": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Primero_luego.md",
     "pdf": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Primero_luego.pdf"
    },
    {
-    "t": "Puente casa escuela",
+    "t": "Puente casa–escuela",
     "p": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Puente_casa_escuela.md",
     "pdf": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Puente_casa_escuela.pdf"
    },
    {
-    "t": "Rincon de sensaciones",
+    "t": "Rincón de sensaciones",
     "p": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Rincon_de_sensaciones.md",
     "pdf": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Rincon_de_sensaciones.pdf"
    },
    {
-    "t": "Semaforo necesidades",
+    "t": "Semáforo de necesidades",
     "p": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Semaforo_necesidades.md",
     "pdf": "piar/06_ACTIVIDADES_Y_FICHAS/ACTIVIDAD_Semaforo_necesidades.pdf"
    },
@@ -575,12 +575,12 @@
   "name": "Guías de uso",
   "items": [
    {
-    "t": "AGENTES INCLUSION",
+    "t": "Agentes de inclusión",
     "p": "piar/07_AGENTES_Y_BUSQUEDA/GUIA_AGENTES_INCLUSION.md",
     "pdf": null
    },
    {
-    "t": "COMO ENCONTRAR RECURSOS",
+    "t": "Cómo encontrar recursos",
     "p": "piar/07_AGENTES_Y_BUSQUEDA/COMO_ENCONTRAR_RECURSOS.md",
     "pdf": null
    }
@@ -596,7 +596,7 @@
     "pdf": null
    },
    {
-    "t": "Acta de acuerdos familia escuela",
+    "t": "Acta de acuerdos familia–escuela",
     "p": "piar/08_BANCO_DE_HERRAMIENTAS/Formatos_y_guias/FORMATO_Acta_de_acuerdos_familia_escuela.md",
     "pdf": null
    },
@@ -611,12 +611,12 @@
     "pdf": null
    },
    {
-    "t": "Autismo TEA",
+    "t": "Autismo (TEA)",
     "p": "piar/08_BANCO_DE_HERRAMIENTAS/Kits_por_condicion/KIT_Autismo_TEA.md",
     "pdf": null
    },
    {
-    "t": "Caracterizacion inicial del estudiante",
+    "t": "Caracterización inicial del estudiante",
     "p": "piar/08_BANCO_DE_HERRAMIENTAS/Formatos_y_guias/FORMATO_Caracterizacion_inicial_del_estudiante.md",
     "pdf": null
    },
@@ -661,7 +661,7 @@
     "pdf": null
    },
    {
-    "t": "Rol de cada profesional en inclusion",
+    "t": "Rol de cada profesional en inclusión",
     "p": "piar/08_BANCO_DE_HERRAMIENTAS/Formatos_y_guias/GUIA_Rol_de_cada_profesional_en_inclusion.md",
     "pdf": null
    },
@@ -681,7 +681,7 @@
     "pdf": null
    },
    {
-    "t": "Visita domiciliaria trabajo social",
+    "t": "Visita domiciliaria de trabajo social",
     "p": "piar/08_BANCO_DE_HERRAMIENTAS/Formatos_y_guias/FORMATO_Visita_domiciliaria_trabajo_social.md",
     "pdf": null
    }
